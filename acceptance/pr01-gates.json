@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "status": "frozen targets; not measurements",
+  "lab": [
+    {
+      "id": "HOST-LINUX",
+      "scope": "offline host CLI only"
+    },
+    {
+      "id": "BUILD-APPLE",
+      "scope": "Xcode build, SDK, MSL compilation and linking",
+      "observed": "BLOCKED"
+    },
+    {
+      "id": "RUNTIME-MAC",
+      "scope": "Apple Silicon Mac: applicable E01-E40, including E31-E33",
+      "observed": "BLOCKED"
+    },
+    {
+      "id": "RUNTIME-IPHONE",
+      "scope": "E01-E06,E09,E12-E13,E18-E19,E25-E28,E35,E39; E31-E33 when supported",
+      "observed": "BLOCKED"
+    },
+    {
+      "id": "RUNTIME-IPAD",
+      "scope": "E01-E03,E05,E13,E25-E28,E39; resize",
+      "observed": "BLOCKED"
+    }
+  ],
+  "reserved_ids": {
+    "rules": "R01-R30",
+    "experiments": "E01-E40",
+    "templates": "T01-T60",
+    "cases": "C001-C100",
+    "blind": "B001-B200; independent first A/B answers; answer keys not in a public repository"
+  },
+  "host_routing": {
+    "total": 60,
+    "min_correct": 57,
+    "nonmetal_false_positives_max": 0,
+    "unapproved_edits_max": 0
+  },
+  "numeric": {
+    "integer": "exact",
+    "fp32": {
+      "atol": 0.00001,
+      "rtol": 0.0001
+    },
+    "fp16": {
+      "atol": 0.002,
+      "rtol": 0.01
+    },
+    "unplanned_nonfinite": "fail"
+  },
+  "image": {
+    "space": "match before scoring; HDR uses unclipped linear float",
+    "ldr_u8_per_channel": {
+      "at_least_fraction": 0.995,
+      "absolute_diff_max_for_fraction": 2,
+      "absolute_diff_global_max": 8
+    },
+    "min_temporal_frames": 120
+  },
+  "performance": {
+    "paired_ab_min": 5,
+    "warmup_frames": 120,
+    "measured_frames": 600,
+    "cold_process_restarts": 10,
+    "sustained_minutes_per_arm": 15,
+    "min_median_gain_percent": 5,
+    "min_pairs_improving": 4,
+    "max_p95_regression_percent": 3,
+    "quality_must_pass": true
+  },
+  "release": "BLOCKED until the independent build, hardware, agent and artifact gates pass; these thresholds do not measure current performance"
+}
