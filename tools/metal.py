@@ -108,14 +108,24 @@ def graph(frame):
 
 def run(argv):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command", choices=("route","api","graph","doctor","validate","report","capability","abi","bandwidth"))
+    ap.add_argument("command", choices=("route","api","graph","doctor","validate","report","capability","abi","bandwidth","advise"))
     ap.add_argument("input", nargs="?")
     ap.add_argument("--text", action="store_true")
     args = ap.parse_args(argv)
     try:
         if (args.input is None) != (args.command == "doctor"):
             raise ValueError("route/api/graph require one input; doctor takes none")
-        if args.command in ("abi","bandwidth"):
+        if args.command=="advise":
+            from advise import assess
+            try:
+                summary,missing,recommendation=assess(read(args.input))
+            except OSError as exc:
+                raise ValueError(str(exc)) from exc
+            obj=result("UNKNOWN" if missing else "PASS","Paired sample arithmetic only; no independent device/quality verification.",
+                       refs=["acceptance/pr01-gates.json"],unknown=missing,summary=summary,
+                       recommendation=recommendation,evidence_level="REPLAY",adoption_eligible=False,runtime="NOT_RUN",
+                       next_check="Verify raw timestamps, settings, capture identity and visual reference. Do not infer power or GPU performance from synthetic input.")
+        elif args.command in ("abi","bandwidth"):
             try:
                 data=read(args.input)
             except OSError as exc:

@@ -25,3 +25,5 @@ python3 tools/metal.py doctor
 **临时深度是否可选**：`python3 tools/metal.py capability examples/device-replay.json` 只回放同一设备、同一描述符的证据。缺数据返回 UNKNOWN。名称、统一内存或新系统版本本身都不能推出 GPU 支持。该项只覆盖单采样 depth32Float，不等于 GPU 设备上执行过。
 
 **布局和带宽**：`python3 tools/metal.py abi examples/msl/abi.json` / `python3 tools/metal.py bandwidth examples/tile/traffic.json`。标准 MSL 值类型的静态布局比较与附件理论流量计算，不是目标 SDK 或硬件测量。规则见 examples/msl/ABI.md 和 patterns/tile.md。
+
+**性能记录**：`python3 tools/metal.py advise profile.json` 只分析输入的 GPU 耗时样本，画质和实验条件不足时停止推断；阈值通过也须独立核对才考虑采纳，不能据此宣称设备提速。见 reports/perf.md。
