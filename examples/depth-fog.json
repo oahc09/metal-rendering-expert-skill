@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "queue": "MTLCommandQueue",
+  "resources": [
+    {
+      "id": "depth@7",
+      "storage": "memoryless",
+      "samples": 1
+    }
+  ],
+  "passes": [
+    {
+      "id": "geometry",
+      "writes": [
+        "depth@7"
+      ],
+      "load": "clear",
+      "store": "dontCare"
+    },
+    {
+      "id": "fog",
+      "reads": [
+        "depth@7"
+      ],
+      "stage": "fragment"
+    }
+  ]
+}

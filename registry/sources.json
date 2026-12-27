@@ -1,0 +1,204 @@
+[
+  {
+    "id": "S01",
+    "repo": "google/filament",
+    "path": "filament/backend/src/metal/MetalDriver.mm",
+    "ref": "main",
+    "commit": "e617d5e7de692885c60b940c521f4a9c4eb25e39",
+    "blob": "41b3f9f41c162af0fe7012091ac442114d032a15",
+    "plan_blob_prefix": "41b3f9f41c16",
+    "plan_line": 70,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S02",
+    "repo": "godotengine/godot",
+    "path": "drivers/metal/rendering_device_driver_metal.cpp",
+    "ref": "master",
+    "commit": "1d0a6fe97e8e19781f4915dafa6f745f795ce73e",
+    "blob": "f5db66ef4214db91d4b079b85ac6722024837a2f",
+    "plan_blob_prefix": "f5db66ef4214",
+    "plan_line": 112,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S03",
+    "repo": "google/dawn",
+    "path": "src/dawn/native/metal/CommandBufferMTL.mm",
+    "ref": "main",
+    "commit": "d99c2ff9b21f57db83b3ca2d011396853e16fcd1",
+    "blob": "fc1282cbf69d37af8d5a79d2c5b0d7b47f4abd12",
+    "plan_blob_prefix": "fc1282cbf69d",
+    "plan_line": 84,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S04",
+    "repo": "gfx-rs/wgpu",
+    "path": "wgpu-hal/src/metal/command.rs",
+    "ref": "trunk",
+    "commit": "a0c9d51b7b2e08407b077462542eecdcc1e4a934",
+    "blob": "be762148c0a90b60b00ea8af939c61b96307888c",
+    "plan_blob_prefix": "be762148c0a9",
+    "plan_line": 43,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S05",
+    "repo": "KhronosGroup/MoltenVK",
+    "path": "MoltenVK/MoltenVK/Commands/MVKCommandBuffer.mm",
+    "ref": "main",
+    "commit": "5189f8de86ec365860f63bf1da736815cfaea5cd",
+    "blob": "de39c9616efb2cc85e0e6ea00ac3a1fa58fc8c64",
+    "plan_blob_prefix": "de39c9616efb",
+    "plan_line": 54,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S06",
+    "repo": "google/angle",
+    "path": "src/libANGLE/renderer/metal/ContextMtl.mm",
+    "ref": "main",
+    "commit": "b96aa213020821979fe859d8ac7f5e76e4ab674d",
+    "blob": "5c6127138d97276c0e9f1580aa2589b00fae667b",
+    "plan_blob_prefix": "5c6127138d97",
+    "plan_line": 108,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S07",
+    "repo": "google/skia",
+    "path": "src/gpu/ganesh/mtl/GrMtlGpu.mm",
+    "ref": "main",
+    "commit": "4fd27eb2083f90a2763f9391f9e66fbc878c42c6",
+    "blob": "f122f17262edfefef2b01dce1db63ffbc4e709b9",
+    "plan_blob_prefix": "f122f17262ed",
+    "plan_line": 57,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S08",
+    "repo": "cocos/cocos-engine",
+    "path": "native/cocos/renderer/gfx-metal/MTLCommandBuffer.mm",
+    "ref": "v3.8.9",
+    "commit": "14bdffb9c4ae96e1f9d1edf3979c5f26c8d4a856",
+    "blob": "8587bfbfd4b0fa35cf67ba2e28132e39fb139ca0",
+    "plan_blob_prefix": "8587bfbfd4b0",
+    "plan_line": 66,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S09",
+    "repo": "bkaradzic/bgfx",
+    "path": "src/renderer_mtl.cpp",
+    "ref": "master",
+    "commit": "9c4e632e52d4b6691807b917c790f43a7a362e6e",
+    "blob": "39a45209b5c2a4d5ed90a49f849e3628e1ba0d80",
+    "plan_blob_prefix": "39a45209b5c2",
+    "plan_line": 237,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S10",
+    "repo": "ConfettiFX/The-Forge",
+    "path": "Common_3/Graphics/Metal/MetalRenderer.mm",
+    "ref": "master",
+    "commit": "8c368427e83831b380bfd75a785f8a9d01d81e03",
+    "blob": "a878a216e559931392c4d436f979a224c872f745",
+    "plan_blob_prefix": "a878a216e559",
+    "plan_line": 290,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S11",
+    "repo": "libsdl-org/SDL",
+    "path": "src/gpu/metal/SDL_gpu_metal.m",
+    "ref": "main",
+    "commit": "4d0f2b634c84c47f6a1c2652429494e78198a14d",
+    "blob": "b1350adfb6793f6325a3fc37574ad620ef5d0153",
+    "plan_blob_prefix": "889c978a418c",
+    "plan_line": 424,
+    "status": "file-pinned-new-revision-anchors-rechecked",
+    "scope": "file identity only; no project build or license claim",
+    "observed_symbols": [
+      {
+        "line": 424,
+        "symbol": "enableDepthClip"
+      },
+      {
+        "line": 530,
+        "symbol": "isPrivate"
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "repo": "WebKit/WebKit",
+    "path": "Source/WebGPU/WebGPU/CommandEncoder.mm",
+    "ref": "main",
+    "commit": "5aa2b0cf5a9fa4dcb76087e27d9cc2cddc9c44b9",
+    "blob": "227d7404478dd06ff83f6c601392c532dca2f605",
+    "plan_blob_prefix": "227d7404478d",
+    "plan_line": 67,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S13",
+    "repo": "KhronosGroup/SPIRV-Cross",
+    "path": "spirv_msl.cpp",
+    "ref": "main",
+    "commit": "41c2648c7d1d45b9c97922af2f6ad75e26802c29",
+    "blob": "bac48566d48825731d346ce0e63daae6d9c2b06d",
+    "plan_blob_prefix": "bac48566d488",
+    "plan_line": 40,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S14",
+    "repo": "flutter/flutter",
+    "path": "engine/src/flutter/impeller/renderer/backend/metal/command_buffer_mtl.mm",
+    "ref": "master",
+    "commit": "df2f99c347cf048153998a8066f9884c18d8ab36",
+    "blob": "90ad7e5216beba6a756fea439104b5d69e0f49a1",
+    "plan_blob_prefix": "90ad7e5216be",
+    "plan_line": 165,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S15",
+    "repo": "oahc09/vulkan-rendering-expert-skill",
+    "path": "references/07_integration_pack/task_routing_rules.md",
+    "ref": "main",
+    "commit": "bcc1387f2f5884ffee5a4c3737dbdd1cb2236e0d",
+    "blob": "176c52b91e30c05cf5889e9bd51bed5a757d8102",
+    "plan_blob_prefix": "176c52b91e30",
+    "plan_line": 1,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  },
+  {
+    "id": "S16",
+    "repo": "oahc09/gles-rendering-expert-skill",
+    "path": "tools/gles.py",
+    "ref": "main",
+    "commit": "6d5cd9870a6d49df11c10b25b8e7bf6dc2b3ac19",
+    "blob": "b6d857c551bf60224d7dc9e4b97e1e65112336e5",
+    "plan_blob_prefix": "b6d857c551bf",
+    "plan_line": 1,
+    "status": "file-pinned-anchor-at-plan-revision",
+    "scope": "file identity only; no project build or license claim"
+  }
+]

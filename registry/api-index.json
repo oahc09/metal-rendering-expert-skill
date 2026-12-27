@@ -1,0 +1,74 @@
+{
+  "snapshot": "2026-12-27",
+  "kind": "apple-documentation-not-sdk",
+  "symbols": [
+    {
+      "objc": "MTLStorageModeMemoryless",
+      "swift": "MTLStorageMode.memoryless",
+      "url": "https://developer.apple.com/documentation/metal/mtlstoragemode/memoryless",
+      "meaning": "Attachment content is temporary within a render pass; Apple-family GPU support must be checked.",
+      "doc_minimum": {
+        "iOS": "10.0",
+        "macOS": "11.0"
+      }
+    },
+    {
+      "objc": "MTLStoreActionDontCare",
+      "swift": "MTLStoreAction.dontCare",
+      "url": "https://developer.apple.com/documentation/metal/mtlstoreaction/dontcare",
+      "meaning": "The attachment content is not guaranteed after the render pass.",
+      "doc_minimum": {
+        "iOS": "8.0",
+        "macOS": "10.11"
+      }
+    },
+    {
+      "objc": "MTLTextureUsageShaderRead",
+      "swift": "MTLTextureUsage.shaderRead",
+      "url": "https://developer.apple.com/documentation/metal/mtltextureusage/shaderread",
+      "meaning": "Use for sampling or reading a texture in a shader.",
+      "doc_minimum": {
+        "iOS": "9.0",
+        "macOS": "10.11"
+      }
+    },
+    {
+      "objc": "MTLCommandQueue",
+      "swift": "MTLCommandQueue",
+      "url": "https://developer.apple.com/documentation/metal/mtlcommandqueue",
+      "meaning": "Legacy queue, creates and schedules command buffers on a specific device.",
+      "doc_minimum": {
+        "iOS": "8.0",
+        "macOS": "10.11"
+      }
+    },
+    {
+      "objc": "MTL4CommandQueue",
+      "swift": "MTL4CommandQueue",
+      "url": "https://developer.apple.com/documentation/metal/mtl4commandqueue",
+      "meaning": "A distinct queue interface with explicit commit and synchronization operations.",
+      "doc_minimum": {
+        "iOS": "26.0",
+        "macOS": "26.0"
+      }
+    },
+    {
+      "objc": "MTLStoreActionStore",
+      "swift": "MTLStoreAction.store",
+      "url": "https://developer.apple.com/documentation/metal/mtlstoreaction/store",
+      "meaning": "Preserve rendered contents after a pass."
+    },
+    {
+      "objc": "MTLTextureUsageRenderTarget",
+      "swift": "MTLTextureUsage.renderTarget",
+      "url": "https://developer.apple.com/documentation/metal/mtltextureusage/rendertarget",
+      "meaning": "Declare a texture as a render target."
+    },
+    {
+      "objc": "MTLStorageModePrivate",
+      "swift": "MTLStorageMode.private",
+      "url": "https://developer.apple.com/documentation/metal/mtlstoragemode/private",
+      "meaning": "GPU-private storage is distinct from temporary pass-local tile storage."
+    }
+  ]
+}
