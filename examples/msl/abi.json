@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "fields": [
+    {
+      "name": "position",
+      "type": "float3"
+    },
+    {
+      "name": "opacity",
+      "type": "float"
+    },
+    {
+      "name": "normal",
+      "type": "packed_float3"
+    }
+  ],
+  "host_layout": {
+    "size": 32,
+    "alignment": 16,
+    "offsets": {
+      "position": 0,
+      "opacity": 16,
+      "normal": 20
+    },
+    "strides": {
+      "position": 16,
+      "opacity": 4,
+      "normal": 12
+    }
+  }
+}

@@ -108,14 +108,34 @@ def graph(frame):
 
 def run(argv):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command", choices=("route","api","graph","doctor","validate","report","capability"))
+    ap.add_argument("command", choices=("route","api","graph","doctor","validate","report","capability","abi","bandwidth"))
     ap.add_argument("input", nargs="?")
     ap.add_argument("--text", action="store_true")
     args = ap.parse_args(argv)
     try:
         if (args.input is None) != (args.command == "doctor"):
             raise ValueError("route/api/graph require one input; doctor takes none")
-        if args.command == "capability":
+        if args.command in ("abi","bandwidth"):
+            try:
+                data=read(args.input)
+            except OSError as exc:
+                raise ValueError(str(exc)) from exc
+            if args.command=="abi":
+                from msl.abi import analyze
+                status,layout,missing,issues=analyze(data)
+                obj=result(status,"Standard MSL layout compared to supplied host layout; no shader compilation.",
+                           rules=["R10"] if issues else [],refs=["https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf"],
+                           unknown=missing,layout=layout,issues=issues,evidence_level="STATIC",runtime="NOT_RUN",
+                           next_check="Use actual Apple target SDK and compiler to confirm layout; do not substitute host arithmetic for target acceptance.")
+            else:
+                from bandwidth import estimate
+                rows,total,second,unknown=estimate(data)
+                obj=result("UNKNOWN" if unknown else "PASS","Logical uncompressed traffic for supplied transfer counts.",
+                           refs=["https://developer.apple.com/videos/play/wwdc2020/10632/"],unknown=unknown,
+                           attachment_bytes_per_frame=rows,bytes_per_frame=total,bytes_per_second=second,
+                           measured_dram_bytes_per_second=None,evidence_level="CALCULATED",runtime="NOT_RUN",
+                           next_check="Measure actual Apple counters using fixed workload and quality before any performance claim.")
+        elif args.command == "capability":
             from capability import decide
             try:
                 status,failed,unknown=decide(read(args.input))
