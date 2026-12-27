@@ -1,0 +1,24 @@
+{
+  "snapshot": "2026-12-27",
+  "kind": "apple-documentation-not-sdk",
+  "symbols": [
+    {
+      "objc": "MTLStorageModeMemoryless",
+      "swift": "MTLStorageMode.memoryless",
+      "url": "https://developer.apple.com/documentation/metal/mtlstoragemode/memoryless",
+      "meaning": "Attachment content is temporary within a render pass; Apple-family GPU support must be checked."
+    },
+    {
+      "objc": "MTLStoreActionDontCare",
+      "swift": "MTLStoreAction.dontCare",
+      "url": "https://developer.apple.com/documentation/metal/mtlstoreaction/dontcare",
+      "meaning": "The attachment content is not guaranteed after the render pass."
+    },
+    {
+      "objc": "MTLTextureUsageShaderRead",
+      "swift": "MTLTextureUsage.shaderRead",
+      "url": "https://developer.apple.com/documentation/metal/mtltextureusage/shaderread",
+      "meaning": "Use for sampling or reading a texture in a shader."
+    }
+  ]
+}
