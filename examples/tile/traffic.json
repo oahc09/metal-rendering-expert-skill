@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "fps": 60,
+  "attachments": [
+    {
+      "id": "intermediate",
+      "format": "rgba8unorm",
+      "width": 1920,
+      "height": 1080,
+      "samples": 1,
+      "logical_transfers": 2
+    }
+  ]
+}
