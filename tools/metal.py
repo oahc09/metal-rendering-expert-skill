@@ -6,6 +6,7 @@ import platform
 import re
 import shutil
 import sys
+sys.dont_write_bytecode = True
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,14 +108,27 @@ def graph(frame):
 
 def run(argv):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command", choices=("route","api","graph","doctor"))
+    ap.add_argument("command", choices=("route","api","graph","doctor","validate","report"))
     ap.add_argument("input", nargs="?")
     ap.add_argument("--text", action="store_true")
     args = ap.parse_args(argv)
     try:
         if (args.input is None) != (args.command == "doctor"):
             raise ValueError("route/api/graph require one input; doctor takes none")
-        if args.command == "graph":
+        if args.command in ("validate","report"):
+            from receipt import inspect_set
+            try:
+                f=Path(args.input)
+                index=read(f)
+                if not isinstance(index,dict):raise ValueError("index must be an object")
+                index["_root"]=str(f.resolve().parent)
+                issues, count=inspect_set(index)
+            except OSError as exc:
+                raise ValueError(str(exc)) from exc
+            obj=result("FAIL" if issues else "PASS","Receipt integrity only; provenance fields are declarations, not proof of a physical run.",
+                       rules=["R30"] if issues else [], refs=[f.name], issues=issues, unique_runs=count,
+                       runtime="NOT_RUN", release_eligible=False, next_check="Independently verify hardware provenance and inspect artifacts.")
+        elif args.command == "graph":
             try:
                 frame=read(args.input)
             except OSError as exc:
