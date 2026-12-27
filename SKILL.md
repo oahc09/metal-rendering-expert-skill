@@ -27,3 +27,5 @@ python3 tools/metal.py doctor
 **布局和带宽**：`python3 tools/metal.py abi examples/msl/abi.json` / `python3 tools/metal.py bandwidth examples/tile/traffic.json`。标准 MSL 值类型的静态布局比较与附件理论流量计算，不是目标 SDK 或硬件测量。规则见 examples/msl/ABI.md 和 patterns/tile.md。
 
 **性能记录**：`python3 tools/metal.py advise profile.json` 只分析输入的 GPU 耗时样本，画质和实验条件不足时停止推断；阈值通过也须独立核对才考虑采纳，不能据此宣称设备提速。见 reports/perf.md。
+
+**帧槽管理**：`python3 tools/metal.py submission examples/frame_ring/trace.json` 离线回放传统单队列的帧拥有者、Encoder 录制、提交、完成与空 Drawable 回收；见 patterns/encoder.md。
