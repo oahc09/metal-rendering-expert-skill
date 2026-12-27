@@ -108,14 +108,24 @@ def graph(frame):
 
 def run(argv):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command", choices=("route","api","graph","doctor","validate","report","capability","abi","bandwidth","advise"))
+    ap.add_argument("command", choices=("route","api","graph","doctor","validate","report","capability","abi","bandwidth","advise","submission"))
     ap.add_argument("input", nargs="?")
     ap.add_argument("--text", action="store_true")
     args = ap.parse_args(argv)
     try:
         if (args.input is None) != (args.command == "doctor"):
             raise ValueError("route/api/graph require one input; doctor takes none")
-        if args.command=="advise":
+        if args.command=="submission":
+            from frame_ring import replay
+            try:
+                status,issues,stats,missing=replay(read(args.input))
+            except OSError as exc:
+                raise ValueError(str(exc)) from exc
+            obj=result(status,"Host trace ownership and state replay only, not command buffer execution.",
+                       rules=["R08"] if issues and issues[0]["reason"] in ("slot still owned","unexpected slot generation","shutdown needs drained owner slots","no matching slot owner","completion must name a submitted slot") else [], refs=["https://developer.apple.com/documentation/metal/synchronizing-cpu-and-gpu-work"],
+                       issues=issues,stats=stats,unknown=missing,evidence_level="REPLAY",runtime="NOT_RUN",
+                       next_check="Independently associate actual command-buffer callbacks with the frame owner on the target device.")
+        elif args.command=="advise":
             from advise import assess
             try:
                 summary,missing,recommendation=assess(read(args.input))
