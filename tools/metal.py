@@ -108,14 +108,25 @@ def graph(frame):
 
 def run(argv):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command", choices=("route","api","graph","doctor","validate","report"))
+    ap.add_argument("command", choices=("route","api","graph","doctor","validate","report","capability"))
     ap.add_argument("input", nargs="?")
     ap.add_argument("--text", action="store_true")
     args = ap.parse_args(argv)
     try:
         if (args.input is None) != (args.command == "doctor"):
             raise ValueError("route/api/graph require one input; doctor takes none")
-        if args.command in ("validate","report"):
+        if args.command == "capability":
+            from capability import decide
+            try:
+                status,failed,unknown=decide(read(args.input))
+            except OSError as exc:
+                raise ValueError(str(exc)) from exc
+            obj=result(status,"Offline replay of supplied device facts, not a device test.",
+                       rules=(["R02"] if status!="PASS" else []), refs=["registry/api-index.json"],
+                       unknown=unknown, failed_conditions=failed, evidence_level="REPLAY", runtime="NOT_RUN",
+                       fallback="Use a compatible persistent depth attachment; separately verify its format and lifetime.",
+                       next_check="Verify SDK, OS, GPU family, requested sample count and actual allocation on the same device.")
+        elif args.command in ("validate","report"):
             from receipt import inspect_set
             try:
                 f=Path(args.input)
