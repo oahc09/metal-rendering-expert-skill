@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Metal PR01 offline checks (stdlib only, no driver or SDK calls)."""
+import argparse
+import json
+import platform
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CODES = {"PASS": 0, "FAIL": 1, "INVALID": 2, "UNKNOWN": 3, "ERROR": 4}
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def result(status, message, *, rules=(), refs=(), unknown=(), next_check="", **extra):
+    return dict(schema_version=1, status=status, message=message, rule_ids=list(rules),
+                evidence_refs=list(refs), unknowns=list(unknown), next_check=next_check, **extra)
+
+
+def route(query):
+    q = query.casefold()
+    metal_context = re.search(r"metal|\bmtl\w*|\bmsl\b|apple gpu", q)
+    other = re.search(r"vulkan|opengl|gles|direct3d|d3d12|webgpu|wgsl", q)
+    depth = ("深度" in q and "后处理" in q) or ("depth" in q and "post" in q)
+    if not metal_context and (other or not depth):
+        return result("UNKNOWN", "No Metal context", unknown=["target backend"], intent="outside", mode="advice")
+    for intent, module, terms in read(ROOT / "rules/routes.json"):
+        if any(t in q for t in terms):
+            supplements = ["M05", "M06"] if intent == "diagnosis" and depth else []
+            return result("PASS", "Static route", refs=["rules/routes.json"], intent=intent,
+                          modules=[module] + supplements, mode="advice",
+                          next_check="Identify actual queue, platform, affected object and available evidence.")
+    if re.fullmatch(r"MTL\w+(?:\.\w+)?", query):
+        return result("PASS", "Check exact API name", intent="api", modules=["M01"], mode="advice",
+                      refs=["rules/routes.json"])
+    return result("UNKNOWN", "No matching intent", unknown=["intent"], intent="unknown", mode="advice")
+
+
+def api(query):
+    db = read(ROOT / "registry/api-index.json")
+    for symbol in db["symbols"]:
+        if query == symbol["objc"] or query == symbol["swift"]:
+            return result("PASS", symbol["meaning"], refs=[symbol["url"]], snapshot=db["snapshot"],
+                          evidence_level=db["kind"], symbol=symbol, unknown=["target SDK", "device support"],
+                          next_check="Check deployment target, target SDK headers and actual device.")
+    return result("UNKNOWN", "Name not in the verified offline snapshot; do not generate a declaration.",
+                  rules=["R01"], snapshot=db["snapshot"], unknown=[query], next_check="Inspect target SDK declaration.")
+
+
+def graph(frame):
+    if not isinstance(frame, dict) or type(frame.get("schema_version")) is not int or frame["schema_version"] != 1:
+        raise ValueError("frame schema_version must be integer 1")
+    resources, passes = frame.get("resources"), frame.get("passes")
+    if not isinstance(resources, list) or not isinstance(passes, list) or not passes:
+        raise ValueError("resources and nonempty passes must be arrays")
+    def table(rows):
+        out = {}
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("id"), str) or not row["id"] or row["id"] in out:
+                raise ValueError("invalid or duplicate id")
+            out[row["id"]] = row
+        return out
+    rtab, ptab = table(resources), table(passes)
+    for p in passes:
+        for key in ("reads","writes"):
+            ids=p.get(key, [])
+            if not isinstance(ids,list) or not all(isinstance(x,str) and x in rtab for x in ids):
+                raise ValueError("unknown resource or malformed " + key)
+    if frame.get("queue") != "MTLCommandQueue":
+        return result("UNKNOWN", "This checker only covers ordered legacy single-queue input.",
+                      unknown=["queue semantics"], next_check="Capture actual dependencies.")
+    last, edges, violations, missing = {}, [], [], set()
+    for pid, p in ptab.items():
+        for rid in p.get("reads", []):
+            if rid not in last:
+                missing.add("prior producer: " + rid)
+                continue
+            prev = last[rid]
+            edge = [prev["id"], rid, pid]
+            edges.append(edge)
+            r = rtab[rid]
+            if r.get("samples") != 1 or type(r.get("samples")) is not int:
+                missing.add("single-sample attachment required: " + rid)
+                continue
+            if r.get("storage") == "memoryless":
+                violations.append({"rule":"R07","edge":edge})
+            elif r.get("storage") not in ("private","shared","managed"):
+                missing.add("storage: " + rid)
+            if prev.get("store") == "dontCare":
+                violations.append({"rule":"R25","edge":edge})
+            elif prev.get("store") != "store":
+                missing.add("store or resolve semantics: " + prev["id"])
+        for rid in p.get("writes", []):
+            last[rid] = p
+    flags = sorted(set(v["rule"] for v in violations))
+    return result("FAIL" if flags else "UNKNOWN" if missing else "PASS",
+                  "Static attachment persistence only; not a frame or hardware verdict.",
+                  rules=flags, refs=["registry/api-index.json"], unknown=sorted(missing),
+                  next_check="Check usage, format compatibility, bindings, lifetime and actual dependencies before device validation.",
+                  edges=edges, violations=violations, evidence_level="STATIC", runtime="NOT_RUN")
+
+
+def run(argv):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("command", choices=("route","api","graph","doctor"))
+    ap.add_argument("input", nargs="?")
+    ap.add_argument("--text", action="store_true")
+    args = ap.parse_args(argv)
+    try:
+        if (args.input is None) != (args.command == "doctor"):
+            raise ValueError("route/api/graph require one input; doctor takes none")
+        if args.command == "graph":
+            try:
+                frame=read(args.input)
+            except OSError as exc:
+                raise ValueError(str(exc)) from exc
+            obj=graph(frame)
+        elif args.command == "doctor":
+            obj=result("UNKNOWN","Tool discovery is not device acceptance.", unknown=["device runtime"],
+                       host=platform.system(), xcrun_on_path=bool(shutil.which("xcrun")), runtime="NOT_RUN",
+                       next_check="Compile using the target Apple SDK; independently query a real MTLDevice.")
+        else:
+            obj=(route if args.command == "route" else api)(args.input)
+    except (UnicodeError, ValueError) as exc:
+        obj=result("INVALID", str(exc))
+    except OSError as exc:
+        obj=result("ERROR", "Offline package dependency missing: " + str(exc))
+    print("\n".join(k+": "+json.dumps(v, ensure_ascii=False) for k,v in obj.items()) if args.text
+          else json.dumps(obj, ensure_ascii=False))
+    return CODES[obj["status"]]
+
+
+if __name__ == "__main__":
+    sys.exit(run(sys.argv[1:]))
