@@ -128,8 +128,18 @@
     "blob": "b1350adfb6793f6325a3fc37574ad620ef5d0153",
     "plan_blob_prefix": "889c978a418c",
     "plan_line": 424,
-    "status": "file-pinned-anchor-needs-review",
-    "scope": "file identity only; no project build or license claim"
+    "status": "file-pinned-new-revision-anchors-rechecked",
+    "scope": "file identity only; no project build or license claim",
+    "observed_symbols": [
+      {
+        "line": 424,
+        "symbol": "enableDepthClip"
+      },
+      {
+        "line": 530,
+        "symbol": "isPrivate"
+      }
+    ]
   },
   {
     "id": "S12",
