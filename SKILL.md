@@ -1,0 +1,21 @@
+---
+name: metal-rendering-expert-skill
+description: Route Metal rendering questions, look up documented Apple symbols offline, and isolate depth attachment lifetime or store-action mistakes in declared render passes. Distinguishes static evidence from SDK compilation and hardware captures.
+---
+
+# Metal rendering expert · PR01 离线入口
+
+先确定任务是概念、API、实现、故障、性能、架构、迁移、源码审查还是验收。纯其他后端退出；评估不改工程。没有设备或 SDK 不能根据芯片名称、其他 API 的语义或模拟器结果宣称支持。文本路由见 [权威路由表](rules/routes.md)。
+
+```sh
+python3 tools/metal.py route "后处理深度花屏"
+python3 tools/metal.py api MTLStorageModeMemoryless
+python3 tools/metal.py graph examples/depth-fog.json
+python3 tools/metal.py doctor
+```
+
+**深度花屏先看哪里？** 找最后写入的 pass、同一逻辑版本的附件和下一个读者，而不是先改 shader。临时深度附件离开 pass 后不存在（R07）；生产者选择 dontCare 后不承诺保留像素（R25）。只改变存储模式不能修好后者。保留跨 pass 的单采样深度应核对可持久化的存储模式、store、用途、格式和依赖；也可重构成不需要跨 pass 读取的算法。两条规则不报错只代表静态前提没有冲突，不能签收成像。未绑定的 Metal 4 依赖、MSAA resolve 和子资源图均不得推断为正确。
+
+**回答顺序**：结论及证据等级 → 生产者/对象/消费者 → 单变量排查与反证 → 修改风险 → 尚未验证的 SDK、设备或画面。输出把“文档里存在”“本地 SDK 编过”和“目标设备跑过”分开。
+
+本阶段只检查有序单队列、单采样的合成输入，不操作用户工程，不运行示例里的脚本。全量任务及硬件门槛见 [阶段边界](acceptance/status.md)。
