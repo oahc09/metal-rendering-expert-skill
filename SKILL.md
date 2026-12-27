@@ -21,3 +21,5 @@ python3 tools/metal.py doctor
 本阶段只检查有序单队列、单采样的合成输入，不操作用户工程，不运行示例里的脚本。全量任务及硬件门槛见 [阶段边界](acceptance/status.md)。
 
 **复查证据**：`python3 tools/metal.py validate index.json` 或 `report index.json`。索引给出独立取得的 skill_commit、tests_commit、package_sha256 、目标 suite 和回执相对路径；每条回执记录 run_id、suite、status、相同 pin 及按职责命名的产物/摘要。主机回执检查 run-log；硬件画面回执额外检查设备探测、参考、实图、差分和数值误差。校验成功只表明所列记录内部一致，不是设备签名或视觉验收。完整输入示例见独立测试。
+
+**临时深度是否可选**：`python3 tools/metal.py capability examples/device-replay.json` 只回放同一设备、同一描述符的证据。缺数据返回 UNKNOWN。名称、统一内存或新系统版本本身都不能推出 GPU 支持。该项只覆盖单采样 depth32Float，不等于 GPU 设备上执行过。

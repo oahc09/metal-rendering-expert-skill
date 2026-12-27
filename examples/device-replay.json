@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "request": "memoryless-depth-attachment",
+  "origin": "synthetic-public-example",
+  "platform": "macOS",
+  "sdk_version": "14.0",
+  "os_version": "14.0",
+  "descriptor": {
+    "pixel_format": "depth32Float",
+    "samples": 1
+  },
+  "apple_family_1": true,
+  "sample_count_supported": true,
+  "matching_attachment_allocated": true
+}
