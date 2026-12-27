@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "queue": "MTLCommandQueue",
+  "slots": 2,
+  "events": [
+    {
+      "action": "acquire",
+      "slot": 0,
+      "generation": 1,
+      "frame": 0
+    },
+    {
+      "action": "begin_encoder",
+      "slot": 0,
+      "generation": 1
+    },
+    {
+      "action": "end_encoder",
+      "slot": 0,
+      "generation": 1
+    },
+    {
+      "action": "submit",
+      "slot": 0,
+      "generation": 1
+    },
+    {
+      "action": "acquire",
+      "slot": 1,
+      "generation": 1,
+      "frame": 1
+    },
+    {
+      "action": "cancel",
+      "slot": 1,
+      "generation": 1,
+      "reason": "no_drawable"
+    },
+    {
+      "action": "complete",
+      "slot": 0,
+      "generation": 1,
+      "status": "success"
+    },
+    {
+      "action": "shutdown"
+    }
+  ]
+}
