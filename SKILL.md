@@ -29,3 +29,7 @@ python3 tools/metal.py doctor
 **性能记录**：`python3 tools/metal.py advise profile.json` 只分析输入的 GPU 耗时样本，画质和实验条件不足时停止推断；阈值通过也须独立核对才考虑采纳，不能据此宣称设备提速。见 reports/perf.md。
 
 **帧槽管理**：`python3 tools/metal.py submission examples/frame_ring/trace.json` 离线回放传统单队列的帧拥有者、Encoder 录制、提交、完成与空 Drawable 回收；见 patterns/encoder.md。
+
+**颜色与深度采用不同 storeAction**：`graph` 输入的 pass 可用 `"stores":{"depth":"dontCare"}` 逐个声明 `writes` 中附件的动作；未覆盖的附件使用原有 `store` 简写。两者都未声明则该读边 UNKNOWN，不能根据颜色是否保存推断深度；拼错附件 ID 返回 INVALID。[Apple：storeAction 属于附件](https://developer.apple.com/documentation/metal/mtlrenderpassattachmentdescriptor/storeaction)。回放 G-buffer/fog 与独立控制：`python3 examples/attachment-replay/verify.py`。
+
+**SDL 转 Metal**：[共用顶点属性与立方图拷贝](patterns/sdl-metal.md) 给出两种具体故障的核查顺序及反例；入口如 `route "Metal SDL zero pitch sprite tint"` 或 `route "Metal cube array Y faces mirrored during blit"`。命中仅表示找到了排查步骤。

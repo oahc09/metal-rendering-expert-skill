@@ -30,12 +30,23 @@ def route(query):
     depth = ("深度" in q and "后处理" in q) or ("depth" in q and "post" in q)
     if not metal_context and (other or not depth):
         return result("UNKNOWN", "No Metal context", unknown=["target backend"], intent="outside", mode="advice")
+    case = None
+    if "sdl" in q and re.search(r"zero pitch|pitch\s*[:=]?\s*0\b|零步长", q):
+        case = "constant-vertex"
+    elif ("cube" in q or "立方" in q) and ("blit" in q or "拷贝" in q) and (
+            "y face" in q or "y 面" in q or "y面" in q):
+        case = "cube-blit"
+    case_ref = "patterns/sdl-metal.md#" + case if case else None
     for intent, module, terms in read(ROOT / "rules/routes.json"):
         if any(t in q for t in terms):
             supplements = ["M05", "M06"] if intent == "diagnosis" and depth else []
-            return result("PASS", "Static route", refs=["rules/routes.json"], intent=intent,
-                          modules=[module] + supplements, mode="advice",
+            return result("PASS", "Static route", refs=["rules/routes.json"] + ([case_ref] if case_ref else []), intent=intent,
+                          modules=[module] + supplements, mode="advice", **({"case_ids": [case]} if case else {}),
                           next_check="Identify actual queue, platform, affected object and available evidence.")
+    if case:
+        return result("PASS", "Known backend diagnostic case", refs=[case_ref], intent="diagnosis",
+                      modules=["M07"], case_ids=[case], mode="advice",
+                      next_check="Run the named case controls before attributing the symptom to this cause.")
     if re.fullmatch(r"MTL\w+(?:\.\w+)?", query):
         return result("PASS", "Check exact API name", intent="api", modules=["M01"], mode="advice",
                       refs=["rules/routes.json"])
@@ -72,6 +83,12 @@ def graph(frame):
             ids=p.get(key, [])
             if not isinstance(ids,list) or not all(isinstance(x,str) and x in rtab for x in ids):
                 raise ValueError("unknown resource or malformed " + key)
+        if "stores" in p:
+            stores = p["stores"]
+            if not isinstance(stores, dict) or not all(
+                    rid in p.get("writes", []) and isinstance(action, str)
+                    for rid, action in stores.items()):
+                raise ValueError("stores must map written attachment IDs to string actions")
     if frame.get("queue") != "MTLCommandQueue":
         return result("UNKNOWN", "This checker only covers ordered legacy single-queue input.",
                       unknown=["queue semantics"], next_check="Capture actual dependencies.")
@@ -92,10 +109,11 @@ def graph(frame):
                 violations.append({"rule":"R07","edge":edge})
             elif r.get("storage") not in ("private","shared","managed"):
                 missing.add("storage: " + rid)
-            if prev.get("store") == "dontCare":
+            action = prev.get("stores", {}).get(rid, prev.get("store"))
+            if action == "dontCare":
                 violations.append({"rule":"R25","edge":edge})
-            elif prev.get("store") != "store":
-                missing.add("store or resolve semantics: " + prev["id"])
+            elif action != "store":
+                missing.add("store or resolve semantics: " + prev["id"] + "/" + rid)
         for rid in p.get("writes", []):
             last[rid] = p
     flags = sorted(set(v["rule"] for v in violations))
